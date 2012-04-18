@@ -16,6 +16,7 @@ Dempsy is the Nokia's "Distributed Elastic Message Processing System."
 Dempsy is not designed to be a general purpose framework, but is intended to solve a certain class of problems while encouraging the use of the best software development practices.
 
 Dempsy is meant to solve the problem of processing large amounts of "near real time" stream data with the lowest lag possible; problems where latency is more important that "guaranteed delivery." This class of problems includes use cases such as:
+
 * Real time monitoring of large distributed systems
 * Processing complete rich streams of social networking data
 * Real time analytics on log information generated from widely distributed systems
