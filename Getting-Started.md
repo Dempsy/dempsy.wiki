@@ -6,7 +6,7 @@ In order to understand how to use Dempsy you need to understand how a Dempsy app
 
 ### _Preliminary build setup_
 
-If you're doing more than simply reading this section you'll need to add the Dempsy dependencies to your build as we walk through the examples. This should be as simple as including the following dependency in your maven (or the gradle equivalent) {{{pom.xml}}} file.
+If you're doing more than simply reading this section you'll need to add the Dempsy dependencies to your build as we walk through the examples. This should be as simple as including the following dependency in your maven (or the gradle equivalent) ```pom.xml``` file.
 
 ```xml
 <dependency>
