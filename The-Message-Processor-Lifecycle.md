@@ -31,7 +31,7 @@ Note: we intend to introduce "lazy construction" of <em>message processor protot
 
 ##### <a name="prototypeready"></a> Prototype Ready
 
-After the @Start, or after the Construction if there is no method annotated with an @Start, the _message processor prototype_ enters the Prototype Ready phase where it is now available to be used in normal processing. If it was created in response to an incoming message it will immediately be given the message to work on. 
+After the @Start, or after the Construction if there is no method annotated with an @Start, the _message processor prototype_ enters the Prototype Ready phase where it will now serve as a template to create _message processors_ as needed.
 
 ##### <a name="clone"></a> clone()
 
@@ -48,7 +48,7 @@ While not shown on this diagram, @Activate will also be called when a prototype 
 
 ##### <a name="ready"></a> Ready
 
-In this state the _message processor_ is ready to handle messages, @Output directives (see below), or @Evictable checks (see below).
+In this state the _message processor_ is available to be used in normal processing. It can now be used to handle messages, @Output directives (see below), or @Evictable checks (see below). If the _message processor_ was  created in response to an incoming message, it will immediately be given the message to work on and enter the @MessageHandler phase.
 
 ##### <a name="messagehandler"></a> @MessageHandler
 
