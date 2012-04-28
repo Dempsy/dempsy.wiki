@@ -81,7 +81,7 @@ To support elastic scalability (adding nodes on demand to service load, as well 
 
 ### <a name="whatdempsyisnot"></a> What Dempsy Is Not
 
-Dempsy is not any flavor of "[Complex Event Processing](http://en.wikipedia.org/wiki/Complex_event_processing)" (nor "[Event Processing System](http://en.wikipedia.org/wiki/Event_stream_processing)," etc.). It does not support the ability to query streams with all of the attending bells-and-whistles.
+Dempsy is not any flavor of "[Complex Event Processing](http://en.wikipedia.org/wiki/Complex_event_processing)" (nor other names CEP may be known as, such as "[Event Processing System](http://en.wikipedia.org/wiki/Event_stream_processing)," etc.). It does not support the ability to query streams with all of the attending bells-and-whistles.
 
 These systems have their place and if your particular use case has need of their features, then Dempsy is not the right tool for you. Dempsy aims at satisfying the particular class of use-cases in stream processing that don't require the complexity of these systems in a manner that makes these applications much easier to build and maintain.
 
