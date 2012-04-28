@@ -31,7 +31,7 @@ Note: we intend to introduce "lazy construction" of <em>message processor protot
 
 ##### <a name="prototypeready"></a> Prototype Ready
 
-After the @Start, or after the Construction if there is no method annotated with an @Start, the _message processor prototype_ enters the Prototype Ready state. 
+After the @Start, or after the Construction if there is no method annotated with an @Start, the _message processor prototype_ enters the Prototype Ready phase where it is now available to be used in normal processing. If it was created in response to an incoming message it will immediately be given the message to work on. 
 
 ##### <a name="clone"></a> clone()
 
