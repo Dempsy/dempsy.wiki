@@ -7,6 +7,8 @@
 1. [What Problem is Dempsy solving?](Overview#wiki-whatproblemisdempsysolving)
 1. [Features](Overview#wiki-features)
 1. [What is a Distributed Actor Framework?](Overview#wiki-whatisadistributedactorsframework)
+1. [What Dempsy Is Not](Overview#wiki-whatdempsyisnot)
+1. [Guiding Philosophy](Overview#wiki-philosophy)
 1. [How does Dempsy compare with the alternatives?](Overview#wiki-howdoesdempsycomparewiththealternatives)
 
 ###[Prerequisites](Prerequisites)
