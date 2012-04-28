@@ -67,7 +67,7 @@ Note: The @Output scheduler is currently supported but will be changed in the fu
 ##### <a name="evictable"></a> @Evictable 
 
 <table border="1"><tr><td>
-Note: This is currently being implemented, see the "<a href="https://github.com/Dempsy/Dempsy/issues/22>Mp Eviction Policy Implemenation</a>" issue to keep track of the progress.
+Note: This is currently being implemented, see the "<a href="https://github.com/Dempsy/Dempsy/issues/22">Mp Eviction Policy Implementation</a>" issue to keep track of the progress.
 </td></tr></table>
 
 In some use cases, there may be a desire for _message processor_ instances to be transient. For example, in a case where message processors are monitoring events from an individual session with a unique id. Once that session closes the message processor will never be invoked again, but will remain in the container.
