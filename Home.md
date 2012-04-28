@@ -4,6 +4,8 @@ See the [Dempsy User Guide](https://github.com/Dempsy/Dempsy/wiki/User-Guide).
 
 If you prefer, you can go straight to the initial tutorial "[Simple Example](https://github.com/Dempsy/Dempsy/wiki/Simple-Example)"
 
+The [Dempsy Examples](https://github.com/Dempsy/Dempsy-examples) repository has several versions of the WordCount example. When reading through the "[Simple Example](https://github.com/Dempsy/Dempsy/wiki/Simple-Example)" you'll want to be viewing the code in the [userguide-wordcount](https://github.com/Dempsy/Dempsy-examples/tree/master/userguide-wordcount) sub-project.
+
 Dempsy recognizes three types of developers and the api documentation is organized accordingly.
 
 <table>
