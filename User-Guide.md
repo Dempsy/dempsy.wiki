@@ -28,7 +28,7 @@
 1. [@Start](The-Message-Processor-Lifecycle#wiki-start)
 1. [Prototype Ready](The-Message-Processor-Lifecycle#wiki-prototypeready)
 1. [clone()](The-Message-Processor-Lifecycle#wiki-clone)
-1. [@Activate](The-Message-Processor-Lifecycle#wiki-activate)
+1. [@Activation](The-Message-Processor-Lifecycle#wiki-activate)
 1. [Ready](The-Message-Processor-Lifecycle#wiki-ready)
 1. [@MessageHandler](The-Message-Processor-Lifecycle#wiki-messagehandler)
 1. [@Output](The-Message-Processor-Lifecycle#wiki-output)
