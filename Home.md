@@ -1,6 +1,6 @@
 # Documentation
 
-See the [Dempsy User Guide](User-Guide).
+See the [Dempsy User Guide](https://github.com/Dempsy/Dempsy/wiki/User-Guide).
 
 If you prefer, you can go straight to the initial tutorial "[Simple Example](https://github.com/Dempsy/Dempsy/wiki/Simple-Example)"
 
