@@ -1,6 +1,6 @@
 # Simple Example - Word Count
 
-The [Dempsy Examples](https://github.com/Dempsy/Dempsy-examples) repository has several versions of the WordCount example. You can find the final version of this tutorial code in the [userguide-wordcount](https://github.com/Dempsy/Dempsy-examples/tree/master/userguide-wordcount) sub-project.
+The [Dempsy Examples](https://github.com/Dempsy/Dempsy-examples) repository has several versions of the WordCount example. You can find the final version of this tutorial's code in the [userguide-wordcount](https://github.com/Dempsy/Dempsy-examples/tree/master/userguide-wordcount) sub-project.
 
 ## <a name="wc"></a> What does a Dempsy application look like
 
