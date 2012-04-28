@@ -13,7 +13,7 @@ The core of a Dempsy application is the Message Processor. And all of the featur
 </div>
 
 ##### <a name="construct"></a> Construct
-First, the _message processor prototype_ is instantiated (constructed) on start-up of the node. You therefore you have access to all of the DI framework capabilities for configuring your prototype.
+First, the _message processor prototype_ is instantiated (constructed) on start-up of the node. You therefore have access to all of the DI framework capabilities for configuring your prototype.
 
 In the diagram the lifecycle stages of the _message processor prototype_ (as opposed to the _message processor_) are the four stages in the top center of the diagram.
 
