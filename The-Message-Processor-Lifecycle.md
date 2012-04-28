@@ -40,11 +40,11 @@ From the Prototype Ready state, the "clone()" method can be invoked for one of t
 1. When a message comes into the node for with a key for a _message processor_ that has not yet been created, then ```clone()``` will be invoked on the prototype.
 1. There is a means of pre-instantiating the entire _key space_ in a cluster. Please see the section on [pre instantiation of message processors].
 
-##### <a name="activate"></a> @Activate
+##### <a name="activate"></a> @Activation
 
-The _message processor_ resulting from the ```clone``` method call is then _activated_ by having any method annotated with the @Activated annotation invoked. If the @Activate method takes a parameter of the type of the _message key_ then the key is passed to the @Activate method.
+The _message processor_ resulting from the ```clone``` method call is then _activated_ by having any method annotated with the @Activation annotation invoked. If the @Activation method takes a parameter of the type of the _message key_ then the key is passed to the @Activation method.
 
-While not shown on this diagram, @Activate will also be called when a prototype is migrated from one node to another. See the section on [elasticity] and to corresponding diagram.
+While not shown on this diagram, @Activation will also be called when a prototype is migrated from one node to another. See the section on [elasticity] and to corresponding diagram.
 
 ##### <a name="ready"></a> Ready
 
@@ -74,15 +74,15 @@ In some use cases, there may be a desire for _message processor_ instances to be
 
 For such cases Dempsy provides a means for the _message processor_ to let the container know that it can be evicted from the container. If the _message processor_ annotates a method with the @Evictable annotation that returns a `boolean` then the container will periodically invoke that method. If that method ever returns `true`, an indication that the _message processor_ instance can be removed from the container, then that _message processor_ will never have the message handler or @Output method invoked again, and will eventually be cleaned up by garbage collection.
 
-##### <a name="passivate"></a> @Passivate
+##### <a name="passivate"></a> @Passivation
 
-When a _message processor_ is going to be removed from a container, the message processor is notified via any method that is annotated with the @Passivate annotation. This phase of the lifecycle provides the _message processor_ with a clean means of managing its state.
+When a _message processor_ is going to be removed from a container, the message processor is notified via any method that is annotated with the @Passivation annotation. This phase of the lifecycle provides the _message processor_ with a clean means of managing its state.
 
-There are two events that will cause a _message processor_ to have the @Passivate method invoked.
+There are two events that will cause a _message processor_ to have the @Passivation method invoked.
 
 1. As described above, the _message processor_ is being evicted from the container.
-1. The @Passivate method is called when a _message processor_ is about to be migrated to another node in the cluster.
+1. The @Passivation method is called when a _message processor_ is about to be migrated to another node in the cluster.
 
-Keep in mind that in cases where an application has stateful message processors, Dempsy relies on the application to manage that state. While the @Passivate method can be helpful, it cannot be relied upon as the sole point where stateful applications will persist their state information. In the case of node failures @Passivate is not invoked, but the recreation and @Activation of that _message processor_ can still happen on another node following such a failure.
+Keep in mind that in cases where an application has stateful message processors, Dempsy relies on the application to manage that state. While the @Passivation method can be helpful, it cannot be relied upon as the sole point where stateful applications will persist their state information. In the case of node failures @Passivation is not invoked, but the recreation and @Activation of that _message processor_ can still happen on another node following such a failure.
 
 Next section: [Understanding the Dempsy Codebase](Codebase)

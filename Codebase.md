@@ -37,7 +37,7 @@ Dempsy also currently includes two runtime libraries that each support the start
 <td> @MessageKey </td><td> As described above, a Dempsy message class requires that one, and only one, method be annotated as a <em>message key</em>. </td>
 </tr>
 <tr>
-<td> @Activation, @Passivate </td><td> When Dempsy migrates a <em>message processor</em> instance from one <em>node</em> to another, it will first invoke the @Passivate annotated method and then, on another <em>node</em>, after clone-ing the message processor prototype, it will provide the results from the @Passivate to the method annotated with @Activate. In this way Dempsy allows the application to transfer state information. </td>
+<td> @Activation, @Passivation </td><td> When Dempsy migrates a <em>message processor</em> instance from one <em>node</em> to another, it will first invoke the @Passivation annotated method and then, on another <em>node</em>, after clone-ing the message processor prototype, it will provide the results from the @Passivation to the method annotated with @Activation. In this way Dempsy allows the application to transfer state information. </td>
 </tr>
 <tr>
 <td> @Output </td><td> Dempsy can make calls on <em>message processors</em> based on a particular schedule rather than simply based on incoming data. Methods annotated with the @Output call will be invoked at these scheduled times, and the data they return, if a compliant Dempsy <em>message</em>, will be passed on </td>

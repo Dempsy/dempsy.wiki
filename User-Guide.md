@@ -33,7 +33,7 @@
 1. [@MessageHandler](The-Message-Processor-Lifecycle#wiki-messagehandler)
 1. [@Output](The-Message-Processor-Lifecycle#wiki-output)
 1. [@Evictable](The-Message-Processor-Lifecycle#wiki-evictable)
-1. [@Passivate](The-Message-Processor-Lifecycle#wiki-passivate)
+1. [@Passivation](The-Message-Processor-Lifecycle#wiki-passivate)
 
 ### [Understanding The Dempsy Codebase](Codebase)
 1. [The Application Developer Api](Codebase#wiki-appdev)
