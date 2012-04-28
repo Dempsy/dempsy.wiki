@@ -26,7 +26,7 @@ Also note, while it shouldn't really matter, there will be a prototype created w
 Currently, all _prototypes_ are instantiated in every node even if they aren't used. Therefore Dempsy provides an opportunity to initialize the prototype in a phase of the lifecycle other than construction that will only be invoked in _nodes_ where the prototype will be used. Any method annotated with @Start will be called after construction. You can think of this as a @PostContruct for the _prototype_. 
 
 <table border="1"><tr><td>
-Note: we intend to introduce "lazy construction" of <em>message processor prototypes</em> which will remove the need for the @Start annotation and lifecycle phase of the <em>prototype</em>. To keep up with the progress and decisions on this issue, see the "<a href="https://github.com/Dempsy/Dempsy/issues/4">Lazy instantiation of Mp Prototypes</a>" issue.
+Note: we intend to introduce "lazy construction" of <em>message processor prototypes</em> which will remove the need for the @Start annotation and lifecycle phase of the <em>prototype</em>. To keep up with the progress and decisions on this issue, or participate in the discussion, see the "<a href="https://github.com/Dempsy/Dempsy/issues/4">Lazy instantiation of Mp Prototypes</a>" issue.
 </td></tr></table>
 
 ##### <a name="prototypeready"></a> Prototype Ready
@@ -61,7 +61,7 @@ Dempsy will periodically invoke any method on a _message processor_ that's annot
 @Output provides a mechanism for message processors to add data to the Dempsy processing chain without it being driven from the stream itself. Any messages returned from the invocation of the _message processor_ @Output method will be routed on to any clusters that handle those messages.
 
 <table border="1"><tr><td>
-Note: The @Output scheduler is currently supported but will be changed in the future to be "cron"' like rather than using relative time intervals.
+Note: The @Output scheduler is currently supported but will be changed in the future to be "cron"' like rather than using relative time intervals. You can keep up with this development or comment on it by watching the enhancement issue "<a href="https://github.com/Dempsy/Dempsy/issues/10">"Cron-like" output scheduler</a>."
 </td></tr></table>
 
 ##### <a name="evictable"></a> @Evictable 
