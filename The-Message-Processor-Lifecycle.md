@@ -61,7 +61,7 @@ Dempsy will periodically invoke any method on a _message processor_ that's annot
 @Output provides a mechanism for message processors to add data to the Dempsy processing chain without it being driven from the stream itself. Any messages returned from the invocation of the _message processor_ @Output method will be routed on to any clusters that handle those messages.
 
 <table border="1"><tr><td>
-Note: The @Output scheduler is currently supported but will be changed in the future to be "cron"' like rather than using relative time intervals. You can keep up with this development or comment on it by watching the enhancement issue "<a href="https://github.com/Dempsy/Dempsy/issues/10">"Cron-like" output scheduler</a>."
+Note: The @Output scheduler is currently supported but will be changed in the future to be "cron"' like rather than using relative time intervals. You can keep up with this development or comment on it by watching the enhancement issue "<a href="https://github.com/Dempsy/Dempsy/issues/10">Cron-like output scheduler</a>."
 </td></tr></table>
 
 ##### <a name="evictable"></a> @Evictable 
