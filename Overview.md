@@ -87,7 +87,7 @@ These systems have their place and if your particular use case has need of their
 
 We believe there is a large number of use-cases that Dempsy fits, but there is a large number of use-cases it does not.
 
-## Guiding philosophy
+## <a name="philosophy"></a> Guiding philosophy
 
 Above all, and in many ways, Dempsy is meant to be *SIMPLE*. It doesn't try to be the solution for every problem. It tries to do one thing well and it is meant to support developers that think this way. Dempsy is built emphasizing, and built to emphasize several interrelated principles. These principles are meant to reduce the longer term total cost of ownership of the software written using Dempsy. These include:
 
