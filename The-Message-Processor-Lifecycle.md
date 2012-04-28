@@ -19,7 +19,7 @@ In the diagram the lifecycle stages of the _message processor prototype_ (as opp
 
 Keep in mind the distinction between a _message processor prototype_ and a _message processor_. There is a reason this is called a _prototype_. The instance that's instantiated on start-up by the dependency injection framework serves as a template for future instances. Dempsy will use the "`clone`" method to create more instances from this prototype. You need to consider that when you configure and initialize your _message processor prototype_ and when you write the "`clone`" method.
 
-Also note, while it shouldn't really matter, there will be a prototype created within each _node_ that the specific _message processor_ will be running in. However, it is possible that instances within one _node_ were instantiated from cloning a prototype within another node and then that instance was migrated as part of Dempsy's elastic behavior.
+Also note, there will be a prototype created within each _node_ that the specific _message processor_ will be running in. However, it is possible that instances within one _node_ were instantiated from cloning a prototype within another node and then that instance was migrated as part of Dempsy's elastic behavior. This could affect you if you rely on static members in your classes or on references between _message processors_ and the _message processor prototype_.
 
 ##### <a name="start"></a> @Start (this functionality may not survive to 1.0)
 
