@@ -426,12 +426,14 @@ Of course. Our application is now expanded so we need to expand out `Application
             <bean class="com.nokia.dempsy.example.userguide.wordcount.WordRank"/>
           </property>
           <property name="outputSchedule">
+           <bean class="com.nokia.dempsy.config.OutputSchedule">
                <constructor-arg name="interval" value="30"/>
                <constructor-arg name="timeUnit">
                   <bean class="java.util.concurrent.TimeUnit" factory-method="valueOf">
                       <constructor-arg value="SECONDS"/>
                   </bean>
                </constructor-arg>
+            </bean>
           </property>
 ...
 ```
