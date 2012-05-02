@@ -44,6 +44,8 @@ From the Prototype Ready state, the "clone()" method can be invoked for one of t
 
 The _message processor_ resulting from the ```clone``` method call is then _activated_ by having any method annotated with the @Activation annotation invoked. If the @Activation method takes a parameter of the type of the _message key_ then the key is passed to the @Activation method.
 
+@Activation annotated method is called during pre-instantiation process on each Message Processor clone.
+
 While not shown on this diagram, @Activation will also be called when a prototype is migrated from one node to another. See the section on [elasticity] and to corresponding diagram.
 
 ##### <a name="ready"></a> Ready
