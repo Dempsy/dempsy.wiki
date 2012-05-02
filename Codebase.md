@@ -42,6 +42,9 @@ Dempsy also currently includes two runtime libraries that each support the start
 <tr>
 <td> @Output </td><td> Dempsy can make calls on <em>message processors</em> based on a particular schedule rather than simply based on incoming data. Methods annotated with the @Output call will be invoked at these scheduled times, and the data they return, if a compliant Dempsy <em>message</em>, will be passed on </td>
 </tr>
+<tr>
+<td> KeySource </td><td> Dempsy can clone <em>message processors</em> during pre-instantiation rather than simply based on incoming data. Based on key space provided by KeySource and current state of the cluster, Dempsy will clone <em>message processors</em>. This process is invoked during start-up of Dempsy node.</td>
+</tr>
 </table>
 
 # This page is incomplete
