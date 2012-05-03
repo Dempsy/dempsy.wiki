@@ -24,7 +24,7 @@
 ### [Terminology](Terminology)
 
 ### [Understanding The Dempsy Codebase](Codebase)
-1. [The Application Developer Api](Codebase#wiki-appdev)
+1. [The Application Developer Api](Api)
    1. [The _Message Processor_ Lifecycle](The-Message-Processor-Lifecycle)
    1. [Activation and Passivation](Activation)
    1. [Non-stream Driven Message Processor Output](Output)
