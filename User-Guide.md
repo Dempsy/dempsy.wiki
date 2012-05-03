@@ -23,24 +23,15 @@
 
 ### [Terminology](Terminology)
 
-### [The _Message Processor_ Lifecycle](The-Message-Processor-Lifecycle)
-1. [Prototype Construction](The-Message-Processor-Lifecycle#wiki-construct)
-1. [@Start](The-Message-Processor-Lifecycle#wiki-start)
-1. [Prototype Ready](The-Message-Processor-Lifecycle#wiki-prototypeready)
-1. [clone()](The-Message-Processor-Lifecycle#wiki-clone)
-1. [@Activation](The-Message-Processor-Lifecycle#wiki-activate)
-1. [Ready](The-Message-Processor-Lifecycle#wiki-ready)
-1. [@MessageHandler](The-Message-Processor-Lifecycle#wiki-messagehandler)
-1. [@Output](The-Message-Processor-Lifecycle#wiki-output)
-1. [@Evictable](The-Message-Processor-Lifecycle#wiki-evictable)
-1. [@Passivation](The-Message-Processor-Lifecycle#wiki-passivate)
-
 ### [Understanding The Dempsy Codebase](Codebase)
 1. [The Application Developer Api](Codebase#wiki-appdev)
+   1. [The _Message Processor_ Lifecycle](The-Message-Processor-Lifecycle)
+   1. [Activation and Passivation](Activation)
+   1. [Non-stream Driven Message Processor Output](Output)
+   1. [Pre-Instantiation of Message Processors](Pre-instantiation)
 1. The Framework Developer Api
 1. The Dempsy Implementation
 
-### [Non-stream Driven Message Processor Output](Output)
 
 ### Dempsy Routing Strategy
 

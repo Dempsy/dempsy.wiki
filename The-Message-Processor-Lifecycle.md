@@ -87,4 +87,4 @@ There are two events that will cause a _message processor_ to have the @Passivat
 
 Keep in mind that in cases where an application has stateful message processors, Dempsy relies on the application to manage that state. While the @Passivation method can be helpful, it cannot be relied upon as the sole point where stateful applications will persist their state information. In the case of node failures @Passivation is not invoked, but the recreation and @Activation of that _message processor_ can still happen on another node following such a failure.
 
-Next section: [Understanding the Dempsy Codebase](Codebase)
+Next section: [Activation and Passivation](Activation)
