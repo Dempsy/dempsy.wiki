@@ -4,7 +4,7 @@
 
 <table>
 <tr>
-<th> Annotation </th><th> Description </th>
+<th> Element </th><th> Description </th>
 </tr>
 <tr>
 <td> @MessageProcessor </td><td> This is a class annotation that identifies the class of a <em>message processor prototype</em> </td>
