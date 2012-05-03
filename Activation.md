@@ -51,7 +51,7 @@ Keep in mind that even though there is a [`@Passivate`](#wiki-passivation) that 
 
 #### Rebalancing due to Elasticity (coming by the end of May)
 
-When a _message processor_ is moved from one node to another due to the need to rebalance load do to the arrival of a new node into the cluster, or the clean removal of a node from the cluster, then the _message processor_ will be passivated in one node, and activated in the other node.
+When a _message processor_ is moved from one node to another due to the need to rebalance load (e.g. when a new node enters the cluster, or an existing node leaves the cluster), then the _message processor_ will be passivated in one node, and activated in the other node.
 
 _Note: this is still under design_: Dempsy will provide a means of serializing state information to be passed between the two nodes by means of the return value of the `@Passivate`, and a respective input parameter on the `@Activate` method.
 
