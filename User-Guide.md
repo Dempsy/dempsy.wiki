@@ -29,6 +29,9 @@
    1. [Activation and Passivation](Activation)
    1. [Non-stream Driven Message Processor Output](Output)
    1. [Pre-Instantiation of Message Processors](Pre-instantiation)
+   1. [Eviction - Transient Message Processors](Eviction)
+   1. Application Configuration
+   1. Writing a custom 'main()'
 1. The Framework Developer Api
 1. The Dempsy Implementation
 
