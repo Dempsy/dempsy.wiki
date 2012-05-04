@@ -40,13 +40,15 @@ From the Prototype Ready state, the "clone()" method can be invoked for one of t
 1. When a message comes into the node for with a key for a _message processor_ that has not yet been created, then ```clone()``` will be invoked on the prototype.
 1. There is a means of [pre-instantiating](Pre-instantiation) the entire _key space_ in a cluster. Please see the section on [pre instantiation of message processors](Pre-instantiation).
 
-##### <a name="activate"></a> @Activation
+##### <a name="activate"></a> [@Activation](Activation)
 
 The _message processor_ resulting from the ```clone``` method call is then _activated_ by having any method annotated with the @Activation annotation invoked. If the @Activation method takes a parameter of the type of the _message key_ then the key is passed to the @Activation method.
 
 @Activation annotated method is called during [pre-instantiation](Pre-instantiation) process on each Message Processor clone.
 
 While not shown on this diagram, @Activation will also be called when a prototype is migrated from one node to another. See the section on [elasticity] and to corresponding diagram.
+
+See the section on [Activation and Passivation](Activation) for more details.
 
 ##### <a name="ready"></a> Ready
 
