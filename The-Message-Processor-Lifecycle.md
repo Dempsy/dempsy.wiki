@@ -80,7 +80,7 @@ In some use cases, there may be a desire for _message processor_ instances to be
 
 For such cases Dempsy provides a means for the _message processor_ to let the container know that it can be evicted from the container. If the _message processor_ annotates a method with the @Evictable annotation that returns a `boolean` then the container will periodically invoke that method. If that method ever returns `true`, an indication that the _message processor_ instance can be removed from the container, then that _message processor_ will never have the message handler or @Output method invoked again, and will eventually be cleaned up by garbage collection.
 
-##### <a name="passivate"></a> @Passivation
+##### <a name="passivation"></a> [@Passivation](Activation#wiki-passivation)
 
 When a _message processor_ is going to be removed from a container, the message processor is notified via any method that is annotated with the @Passivation annotation. This phase of the lifecycle provides the _message processor_ with a clean means of managing its state.
 
@@ -90,5 +90,7 @@ There are two events that will cause a _message processor_ to have the @Passivat
 1. The @Passivation method is called when a _message processor_ is about to be migrated to another node in the cluster.
 
 Keep in mind that in cases where an application has stateful message processors, Dempsy relies on the application to manage that state. While the @Passivation method can be helpful, it cannot be relied upon as the sole point where stateful applications will persist their state information. In the case of node failures @Passivation is not invoked, but the recreation and @Activation of that _message processor_ can still happen on another node following such a failure.
+
+See the section on [Activation and Passivation](Activation) for more details.
 
 Next section: [Activation and Passivation](Activation)
