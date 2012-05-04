@@ -58,7 +58,7 @@ In this state the _message processor_ is available to be used in normal processi
 
 When a message comes in for the _message processor_ then the appropriate method annotated with the @MessageHandler annotation will be invoked and given the message. Any resulting data will be routed on to any _cluster_ capable of receiving the message.
 
-##### <a name="output"></a> @Output
+##### <a name="output"></a> [@Output](Output)
 
 Dempsy will periodically invoke any method on a _message processor_ that's annotated with the @Output annotation. The schedule for @Output calls is configurable as part of the `ClusterDefinition`. 
 
@@ -67,6 +67,8 @@ Dempsy will periodically invoke any method on a _message processor_ that's annot
 <table border="1"><tr><td>
 Note: The @Output scheduler is currently supported but will be changed in the future to be "cron"' like rather than using relative time intervals. You can keep up with this development or comment on it by watching the enhancement issue "<a href="https://github.com/Dempsy/Dempsy/issues/10">Cron-like output scheduler</a>."
 </td></tr></table>
+
+See the section on [Non-stream Driven Message Processor Output](Output) for more details.
 
 ##### <a name="evictable"></a> @Evictable 
 
