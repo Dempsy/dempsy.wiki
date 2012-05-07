@@ -32,12 +32,8 @@ The above example assumes we've saved off the `Word` message that was first pass
           </property>
           <property name="outputSchedule">
              <bean class="com.nokia.dempsy.config.OutputSchedule">
-               <constructor-arg name="interval" value="60"/>
-               <constructor-arg name="timeUnit">
-                  <bean class="java.util.concurrent.TimeUnit" factory-method="valueOf">
-                      <constructor-arg value="SECONDS"/>
-                  </bean>
-               </constructor-arg>
+               <constructor-arg index="0" type="long" value="30"/>
+               <constructor-arg index="1" type="java.lang.String" value="SECONDS" />
              </bean>
           </property>
        </bean>
@@ -164,14 +160,10 @@ Of course. Our application is now expanded so we need to expand out `Application
             <bean class="com.nokia.dempsy.example.userguide.wordcount.WordRank"/>
           </property>
           <property name="outputSchedule">
-            <bean class="com.nokia.dempsy.config.OutputSchedule">
-               <constructor-arg name="interval" value="30"/>
-               <constructor-arg name="timeUnit">
-                  <bean class="java.util.concurrent.TimeUnit" factory-method="valueOf">
-                      <constructor-arg value="SECONDS"/>
-                  </bean>
-               </constructor-arg>
-            </bean>
+             <bean class="com.nokia.dempsy.config.OutputSchedule">
+               <constructor-arg index="0" type="long" value="30"/>
+               <constructor-arg index="1" type="java.lang.String" value="SECONDS" />
+             </bean>
           </property>
 ...
 ```
