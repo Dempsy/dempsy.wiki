@@ -13,7 +13,7 @@ Note: The @Output scheduler is currently supported but will be changed in the fu
 ...
 
   @Output
-  public void outputResults(Word word)
+  public void outputResults()
   {
      System.out.println(myWord.getWordText() + ":" + count);
   }
