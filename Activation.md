@@ -23,7 +23,7 @@ The simplest reason is that the _message processor_ can be provided the _message
   }
 ```
 
-This type of need is more often the case than not. Notice that annoying piece of boilerplate code (the `if` clause) that will appear in every _message processor_ that needs to know its _key_. This code will execute every time the _message processor_ receives a message, even though it only serves a purpose the first time it's used.
+This need is more often the case than not. Notice that annoying piece of boilerplate code (the `if` clause) that will appear in every _message processor_ that needs to know its _key_. This code will execute every time the _message processor_ receives a message, even though it only serves a purpose the first time it's used.
 
 Instead, if the method annotated with `@Activation` takes the key, then the container will invoke that method immediately after the message processor is instantiated, and pass it the key. The following is the alternative:
 
