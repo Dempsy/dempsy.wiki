@@ -7,7 +7,7 @@ Note: The @Output scheduler is currently supported but will be changed in the fu
 </td></tr></table>
 
 
- This is best illustrated by way of expanding the [Simple Example](Simple-Example) from a previous section. Suppose, in our example, we wanted to periodically output the word counts. We would add the method:
+ This is best illustrated by way of expanding the [Simple Example](Simple-Example). Suppose, in our example, we wanted to periodically output the word counts. We would add the method:
 
 ```java
 ...
