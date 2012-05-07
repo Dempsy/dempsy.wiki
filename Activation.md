@@ -6,7 +6,7 @@ There are several reasons you might want to use the `@Activation` annotation:
 
 #### Obtaining the _message key_
 
-The simplest reason is that the _message processor_ can be provided the _message key_ during `@Activat`ion.  Recall our [WordCount example](Simple-Example). Let's suppose that the `WordCount` _message processor_ needed the _word_ that it was keeping the count for. This might be the case if it needed to emit a subsequent message with the count and its text, for processing further downstream (see the example in the section on [Non-stream Driven Message Processor Output](Output)). In that case the message handler would need to look something like this:
+The simplest reason is that the _message processor_ can be provided the _message key_ during `@Activation`.  Recall our [WordCount example](Simple-Example). Let's suppose that the `WordCount` _message processor_ needed the _word_ that it was keeping the count for. This might be the case if it needed to emit a subsequent message with the count and its text, for processing further downstream (see the example in the section on [Non-stream Driven Message Processor Output](Output)). In that case the message handler would need to look something like this:
 
 ```java
   String wordKey = null;
