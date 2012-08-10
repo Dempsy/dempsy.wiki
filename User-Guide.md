@@ -23,23 +23,26 @@
 
 ### [Terminology](Terminology)
 
-### [Understanding The Dempsy Codebase](Codebase)
+### [Developing Applications With Dempsy](Codebase)
 1. [The Application Developer Api](Api)
    1. [The _Message Processor_ Lifecycle](The-Message-Processor-Lifecycle)
    1. [Activation and Passivation](Activation)
    1. [Non-stream Driven Message Processor Output](Output)
    1. [Pre-Instantiation of Message Processors](Pre-instantiation)
    1. [Eviction - Transient Message Processors](Eviction)
-   1. Application Configuration
-   1. Writing a custom 'main()'
+1. [Deployment and Configuration](DeploymentAndConfiguration)
+   1. [Distributed Deployment](Deployment)
+   1. [Application Definition](ApplicationDefinition)
+   1. [Serialization Configuration and Tuning](Serialization)
+   1. [Monitoring Configuration](Monitoring-Configuration)
+   1. [Executor Configuration](Executor-Configuration)
+   1. [Transport](Transport)
+   1. [Message Routing and Micro Sharding](Routing)
+   1. Dynamic Topology
+   1. Homogeneous Deployment
+   1. Elasticity and Fail-over
 1. The Framework Developer Api
 1. The Dempsy Implementation
-
-
-### Dempsy Routing Strategy
-
-### Distributed Deployment
-
 
 Next section: [Overview](Overview)
 

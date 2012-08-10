@@ -43,6 +43,8 @@ public class Word
 {
    private String wordText;
 
+   public Word() {} // see Note on serialization below.
+
    public Word(String wordText)
    {
       this.wordText = wordText;
@@ -100,7 +102,7 @@ The Dempsy framework now has enough information that it can understand:
 
 <table>
     <tr>
-        <td>Note: Currently the default implementation for the Serializer is the standard Java Serializer. <b>This will be changed prior to a 1.0 release</b> but in the meantime it should be noted that the current serializer requires the message to implement Serializable.</td>
+        <td>Note: Currently the default implementation for the Serializer is <a href="http://code.google.com/p/kryo/">Kryo</a>. This at least requires messages to have a default constructor defined (though Kryo supports private default construtor invocations under the right circumstances. See the Kryo documentation for more information). Also, Dempsy can be configured with the standard Java Serializer (though I'm not sure why anyone would ever want to do this).</td>
     </tr>
 </table>
 

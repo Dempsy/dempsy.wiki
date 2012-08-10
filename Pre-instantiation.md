@@ -1,4 +1,3 @@
-
 ## Message Processor Pre-Instantiation
 
 In some cases your use-case may call for the pre-instantiation (or "explicit instantiation") of all of the _message processors_ in a cluster in order for them to participate in an output cycle. Dempsy provides you with a hook where you can provide the entire _key space_ (the set of all potential _message keys_ for a class of _messages_) to the framework and as part of the initialization of the container, Dempsy will pre-instantiate all of the corresponding _message processors_.
@@ -133,3 +132,5 @@ Important things to keep in mind:
 * When running distributed, Dempsy is smart enough to ignore keys in the _key space_ that are not meant for the node where the pre-instantiation is executing. That is, even though the entire _key space_ will be iterated in each container in a cluster, not every corresponding _message processor_ will be instantiated if the current container is not responsible for handling that _message key_.
 
 Another way to look at this is to consider what happens when the above example is run distributed over 8 nodes. The container in each node will iterate over all 64 keys, however, each node will only have 8 _message processors_ instantiated, for a total of 64 across the cluster.
+
+Next section: [Eviction](Eviction)

@@ -1,4 +1,4 @@
-## Activation
+## <a name="activation"></a> Activation
 
 As shown in the [Lifecycle diagram](The-Message-Processor-Lifecycle) a _message processor_ can be created for one of two reasons: when a message comes in for a message processor that hasn't been created yet, or when the _message processor_ is configured to be [pre-instantiated](Pre-instantiation). In either of these cases it will be cloned from the _prototype_ and any method annotated with the `@Activation` annotation will be invoked. 
 

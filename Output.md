@@ -2,11 +2,6 @@
 
 As mentioned in the [Message Processor Lifecycle](The-Message-Processor-Lifecycle#wiki-output) section, it is possible to schedule calls on the `MessageProcessor` instances so that they don't have to be completely message driven. We do this by marking which methods are to be called using the `@Output` annotation. The schedule for @Output calls is configurable as part of the `ClusterDefinition`. 
 
-<table border="1"><tr><td>
-Note: The @Output scheduler is currently supported but will be changed in the future to be "cron"' like rather than using relative time intervals.
-</td></tr></table>
-
-
  This is best illustrated by way of expanding the [Simple Example](Simple-Example). Suppose, in our example, we wanted to periodically output the word counts. We would add the method:
 
 ```java
@@ -30,8 +25,8 @@ The above example assumes we've saved off the `Word` message that was first pass
           <property name="messageProcessorPrototype">
             <bean class="com.nokia.dempsy.example.userguide.wordcount.WordCount"/>
           </property>
-          <property name="outputSchedule">
-             <bean class="com.nokia.dempsy.config.OutputSchedule">
+          <property name="outputExecuter">
+             <bean class="com.nokia.dempsy.output.RelativeOutputSchedule">
                <constructor-arg index="0" type="long" value="30"/>
                <constructor-arg index="1" type="java.lang.String" value="SECONDS" />
              </bean>
@@ -40,7 +35,7 @@ The above example assumes we've saved off the `Word` message that was first pass
 ...
 ```
 
-Notice the _cluster definition_ for the `MessageProcessor` `WordCount` now contains an `outputShedule` that will cause every `WordCount` `MessageProcessor` instance to have the method `WordCount.outputResults()` method to be called. In the example it simply writes to the standard output the word and it's count to that point.
+Notice the _cluster definition_ for the `MessageProcessor` `WordCount` now contains an `outputExecuter` that will cause every `WordCount` `MessageProcessor` instance to have the method `WordCount.outputResults()` method to be called. In the example it simply writes to the standard output the word and it's count to that point.
 
 ### _The Processing Pipeline_
 
@@ -159,13 +154,47 @@ Of course. Our application is now expanded so we need to expand out `Application
           <property name="messageProcessorPrototype">
             <bean class="com.nokia.dempsy.example.userguide.wordcount.WordRank"/>
           </property>
-          <property name="outputSchedule">
-             <bean class="com.nokia.dempsy.config.OutputSchedule">
+          <property name="outputExecuter">
+             <bean class="com.nokia.dempsy.output.RelativeOutputSchedule">
                <constructor-arg index="0" type="long" value="30"/>
                <constructor-arg index="1" type="java.lang.String" value="SECONDS" />
              </bean>
           </property>
 ...
 ```
+
+### Advanced Options
+
+#### Cron based scheduling
+
+Out of the box, Dempsy supports the ability to use the above illustrated `RelativeOutputSchedule`, but also allows you to use a `CronOutputSchedule`. With a `CronOutputSchedule` you can use the clock to determine when to initiate an `@Output` invocation pass. As an example, the `WordRank` message configured to execute  could be done as follows:
+
+```xml
+...
+          <property name="outputExecuter">
+             <bean class="com.nokia.dempsy.output.CronOutputSchedule">
+                <constructor-arg value="0 0/5 * * * ?"/>
+             </bean>
+          </property>
+...
+```
+
+Dempsy's `CronOutputScheduler` uses the [Quarts Scheduler](http://quartz-scheduler.org/). Documentation on the format for the constructor can be found  [here](http://quartz-scheduler.org/documentation/quartz-2.1.x/tutorials/crontrigger). The format is similar (if not identical) to the [standard Unix cron](http://en.wikipedia.org/wiki/Cron) format except the columns start with seconds rather than minutes.
+
+#### Concurrency setting
+
+By default, an output pass happens in a single thread. Though that thread is independent of the message processing, sometimes a single thread isn't enough. If the output pass does a lot of I/O it may help to increase the number of threads used for calling the @Output methods. Both the `RelativeOutputSchedule` and the `CronOutputSchedule` provide for the ability to set the number of threads that are dedicated to the output pass. In either case you set the `concurrency` property on the Scheduler. For example:
+
+```xml
+...
+          <property name="outputExecuter">
+             <bean class="com.nokia.dempsy.output.CronOutputSchedule">
+                <constructor-arg value="0 0/5 * * * ?"/>
+                <property name="concurrency" value="8"/>
+             </bean>
+          </property>
+...
+```
+
 
 Next section: [Pre-Instantiation](Pre-instantiation)

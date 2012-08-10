@@ -1,4 +1,4 @@
-## Understanding the Dempsy codebase
+## Developing Applications With Dempsy
 
 Dempsy recognizes three types of developers and the codebase is organized accordingly. 
 
