@@ -34,7 +34,7 @@
    1. [Distributed Deployment](Deployment)
    1. [Application Definition](ApplicationDefinition)
    1. [Serialization Configuration and Tuning](Serialization)
-   1. [Monitoring Configuration](Monitoring-Configuration)
+   1. [Monitoring](Monitoring)
    1. [Executor Configuration](Executor-Configuration)
    1. [Transport](Transport)
    1. [Message Routing and Micro Sharding](Routing)

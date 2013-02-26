@@ -21,13 +21,15 @@ Keep in mind the distinction between a _message processor prototype_ and a _mess
 
 Also note, there will be a prototype created within each _node_ that the specific _message processor_ will be running in. However, it is possible that instances within one _node_ were instantiated from cloning a prototype within another node and then that instance was migrated as part of Dempsy's elastic behavior. This could affect you if you rely on static members in your classes or on references between _message processors_ and the _message processor prototype_.
 
-##### <a name="start"></a> @Start (this functionality may not survive to 1.0)
+##### <a name="start"></a> @Start 
 
-Currently, all _prototypes_ are instantiated in every node even if they aren't used. Therefore Dempsy provides an opportunity to initialize the prototype in a phase of the lifecycle other than construction that will only be invoked in _nodes_ where the prototype will be used. Any method annotated with @Start will be called after construction. You can think of this as a @PostContruct for the _prototype_. 
+Dempsy provides an opportunity to initialize the _message processor prototypes_ in a phase of the lifecycle other than construction that will only be invoked in _nodes_ where the prototype will be used. Any method annotated with @Start will be called after construction. You can think of this as a @PostContruct for the _prototype_. 
 
 <table border="1"><tr><td>
 Note: we intend to introduce "lazy construction" of <em>message processor prototypes</em> which will remove the need for the @Start annotation and lifecycle phase of the <em>prototype</em>. To keep up with the progress and decisions on this issue, or participate in the discussion, see the "<a href="https://github.com/Dempsy/Dempsy/issues/4">Lazy instantiation of Mp Prototypes</a>" issue.
 </td></tr></table>
+
+The method annotated with the `@Start` is allowed to take a `ClusterId` which will be passed by the framework when it is invoked with the value that corresponds to the Application Name and Cluster Name where this _prototype_'s @Start method is being invoked.
 
 ##### <a name="prototypeready"></a> Prototype Ready
 

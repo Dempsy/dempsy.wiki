@@ -95,3 +95,5 @@ To provide your implementation of the `KryoOptimizer` you set the property on th
           </property>
       ...
 ```
+
+Next section: [Monitoring](Monitoring)
