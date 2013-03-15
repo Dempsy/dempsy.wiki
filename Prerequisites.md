@@ -8,7 +8,7 @@ To build an application against Dempsy you will need to add the Dempsy dependenc
 <dependency>
    <groupId>net.dempsy</groupId>
    <artifactId>lib-dempsyspring</artifactId>
-   <version>0.6</version> <!-- Current version -->
+   <version>0.7.2</version> <!-- Current version -->
 </dependency>
 ```
 
