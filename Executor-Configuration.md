@@ -2,6 +2,10 @@
 
 Dempsy allows fine tuning of the number of threads that are used for processing. These threads apply to all processing taking place inside the _message processor_ including message handling and [output processing](Output).
 
+<table border="1"><tr><td>
+Note: In 0.7.2 the <a href="Output">output processing</a> has it's own executor with it's own threads. The intention is to eventually use the same <em>DempsyExecutor</em> instance for both. The documentation here assumes that.
+</td></tr></table>
+
 The default is based on the number of cores available on the machine. Often the default will not be appropriate. If the MP is I/O intensive, or the message sizes are large and therefore create an I/O bottleneck in the framework, it could be advantageous to explicitly set or tune the thread pool size.
 
 By default the thread pool is set using the following formula:
