@@ -69,7 +69,7 @@ If this value is set to '< 0' (it's set to `-1` in the above constructor arg. ex
 
 ### Blocking and Unbounded Queueing
 
-It may be advantageous in certain testing situations to force the _message processor_ message handling to either block on message submission, or set the limiting queue to unbounded. __ It is not recommended that either option be used in a production scenario for what should be obvious reasons.__
+It may be advantageous in certain testing situations to force the _message processor_ message handling to either block on message submission, or set the limiting queue to unbounded. __It is not recommended that either option be used in a production scenario for what should be obvious reasons.__
 
 If blocking is set to true then submitting message processing tasks, once the `maxNumWaitingLimitedTasks` is reached, will block until room is available. This will create _back pressure_ on the transport.
 
