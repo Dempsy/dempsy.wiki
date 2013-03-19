@@ -348,3 +348,6 @@ import com.yammer.metrics.core.MetricName;
 ```
 
 If you want access to the `ClusterId` that you're particular _message processor_ is running in, you can use the [@Start method](The-Message-Processor-Lifecycle#wiki-start) on the _message processor prototype_.
+
+
+Next section: [Executor Configuration](Executor-Configuration)
