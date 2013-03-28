@@ -1,5 +1,16 @@
 # <a name="overview" ></a> Overview
 
+## <a name="features"></a>Features
+
+If you're already familiar with real-time stream based BigData engines, the following list of features will distinguish Dempsy from the others:
+
+* _Fine grained "actor model":_ Dempsy provides for the fine grained distribution and lifecycle management of (potentially) millions of "actors" (message processors in Dempsy parlance) across a large cluster of machines allowing developers to write code that concentrates on handling individual data points in a stream without any concern for concurrency.
+* _Inversion of control programming paradigm:_ Dempsy allows developers to construct these large-scale processing applications decoupled from all infrastructure concerns providing a means for simple and testable POJO implementations.
+* _Dynamic Topology Autoconfiguration:_ Dempsy doesn't require the prior definition of a topology for the stream processing. Not only does it dynamically discover the topology, but an application's topology can morph at runtime. Therefore, there's no complicated topology defining DSL or configuration necessary.
+* _Integrates with available IAAS and PAAS tools:_ Dempsy doesn't pretend to be an application server or a batch processing system and therefore the provisioning, deployment and management of nodes in an application are provided by cloud management tools already part of your DevOps infrastructure. It fully integrates with various monitoring solutions including: JMX, Graphite, and Ganglia.
+* _Fully elastic:_ Expanding Dempsy's cooperation with existing IAAS/PAAS tools, elasticity allows for the dynamic provisioning and deprovisioning of nodes of the application at runtime. This allows for optimizing the use of computational resources over time (Currently available in the trunk revision).
+* _Reliable/guaranteed message delivery:_ Dempsy provides for a simple means of handling reliable message processing providing _at-least once_ message handling (coming in April, 2013).
+
 ## <a name="whatisdempsy"></a> What is Dempsy?
 
 In a nutshell, Dempsy is a framework that provides for the easy implementation Stream-based, Real-time, BigData applications.

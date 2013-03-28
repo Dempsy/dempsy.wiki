@@ -3,6 +3,7 @@
 ## Table Of Contents
 
 ### [Overview](Overview)
+1. [Features](Overview#wiki-features)
 1. [What is Dempsy?](Overview#wiki-whatisdempsy)
 1. [What Problem is Dempsy solving?](Overview#wiki-whatproblemisdempsysolving)
 1. [Features](Overview#wiki-features)
