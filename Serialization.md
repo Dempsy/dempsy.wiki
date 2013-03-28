@@ -1,6 +1,6 @@
 ## Serialization Configuration and Tuning
 
-As was previously mentioned, Dempsy is built on a set of core abstractions. One of those abstractions in _Serialization_. This means the entire serialization scheme for the framework is pluggable. If you're interested in plugging in custom serialization then see the section on [Framework Development](Framework-Development) and specifically the section on the [Serialization Api](Serialization-Api).
+As was previously mentioned, Dempsy is built on a set of core abstractions. One of those abstractions is _Serialization_. This means the entire serialization scheme for the framework is pluggable. If you're interested in plugging in custom serialization then see the section on [Framework Development](Framework-Development) and specifically the section on the [Serialization Api](Serialization-Api).
 
 Dempsy comes with two serializer implementations. The first is straightforward java serialization. The second is [Kryo](http://code.google.com/p/kryo/), which is the default if you don't specify it in the [Application Definition or Cluster Definition](ApplicationDefinition).
 
