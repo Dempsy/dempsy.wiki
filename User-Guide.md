@@ -37,8 +37,8 @@
    1. [Serialization Configuration and Tuning](Serialization)
    1. [Monitoring](Monitoring)
    1. [Executor Configuration](Executor-Configuration)
+   1. [Message Routing and Microsharding](Routing)
    1. [Transport](Transport)
-   1. [Message Routing and Micro Sharding](Routing)
    1. Dynamic Topology
    1. Homogeneous Deployment
    1. Elasticity and Fail-over
