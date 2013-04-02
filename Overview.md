@@ -24,14 +24,20 @@ Dempsy is the Nokia's "Distributed Elastic Message Processing System."
 
 ## <a name="whatproblemisdempsysolving"></a> What Problem is Dempsy solving?
 
-Dempsy is not designed to be a general purpose framework, but is intended to solve a certain class of problems while encouraging the use of the best software development practices.
+Dempsy is not designed to be a general purpose framework, but is intended to solve two specific classes of "stream processing" problems while encouraging the use of the best software development practices. These two classes include:
 
-Dempsy is meant to solve the problem of processing large amounts of "near real time" stream data with the lowest lag possible; problems where latency is more important that "guaranteed delivery." This class of problems includes use cases such as:
+### Statistical Analytics
+
+Dempsy can be used to solve the problem of processing large amounts of "near real time" stream data with the lowest lag possible; problems where latency is more important that "guaranteed delivery." This class of problems includes use cases such as:
 
 * Real time monitoring of large distributed systems
 * Processing complete rich streams of social networking data
 * Real time analytics on log information generated from widely distributed systems
 * Statistical analytics on real-time vehicle traffic information on a global basis
+
+### Deterministic Analytics (_Coming in April 2013_)
+
+In the case where guaranteed delivery is more important than lag reduction, Dempsy provides for the ability to run analytics where stream messages are processed with _at-least-once_ semantics.
 
 It is meant to provide developers with a tool that allows them to solve these problems in a simple straightforward manner by allowing them to concentrate on the analytics themselves rather than the infrastructure. Dempsy heavily emphasizes "separation of concerns" through "dependency injection" and out of the box supports both Spring and Guice. It does all of this by supporting what can be (almost) described as a "distributed actor model."
 
