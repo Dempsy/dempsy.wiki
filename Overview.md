@@ -35,7 +35,7 @@ Dempsy can be used to solve the problem of processing large amounts of "near rea
 * Real time analytics on log information generated from widely distributed systems
 * Statistical analytics on real-time vehicle traffic information on a global basis
 
-### Deterministic Analytics (_Coming in April 2013_)
+### Deterministic Analytics (<em>Coming in April 2013</em>)
 
 In the case where guaranteed delivery is more important than lag reduction, Dempsy provides for the ability to run analytics where stream messages are processed with _at-least-once_ semantics.
 
