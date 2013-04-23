@@ -318,7 +318,7 @@ The _environment prefix_ provides a means to prepend an indication as to which e
 
 You supply the environment prefix in one of two ways. First, you can set the `environmentPrefix` property directly on the `StatsCollectorFactoryCoda` instance when configuring it as described above. Alternatively you can provide a system property using `-Denvironment.prefix=...`. The system property will take precedence.
 
-The _environment prefix_ doesn't assume a '.' after it by default so if you want the back-end to acknowledge the environment as a place in the hierarchy of the name, then you should include the '.' when you specify the prefix. For example, in Graphite, there's a difference between `-Denvironment.prefix=test-` and `-Denvironment.prefix=test.`. The later will allow the collapsing of the hierarchy under the top level environment name, the former will not. This allows the person providing the environment name to determine whether or not they want it flat, or hierarchical.
+The _environment prefix_ doesn't assume a '.' after it by default so if you want the back-end to acknowledge the environment as a place in the hierarchy of the name, then you should include the '.' when you specify the prefix. For example, in Graphite, there's a difference between `-Denvironment.prefix=test-` and `-Denvironment.prefix=test.`. The latter will allow the collapsing of the hierarchy under the top level environment name, the former will not. This allows the person providing the environment name to determine whether or not they want it flat, or hierarchical.
 
 The _environment prefix_ has no effect on the name within JMX or within reporting back-ends other than Graphite and Ganglia.
 
