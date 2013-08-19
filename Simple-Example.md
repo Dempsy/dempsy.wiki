@@ -240,4 +240,4 @@ java -Dapplication=WordCount.xml -cp [classpath] com.nokia.dempsy.spring.RunAppI
 
 Your classpath will need to contain all of the main Dempsy artifacts plus the Dempsy Spring library. See the section on the codebase structure for more information.
 
-Next section: [Teminology](Terminology)
+Next section: [Terminology](Terminology)
