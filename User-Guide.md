@@ -12,9 +12,9 @@
 1. [Guiding Philosophy](Overview#wiki-philosophy)
 1. [How does Dempsy compare with the alternatives?](Overview#wiki-howdoesdempsycomparewiththealternatives)
 
-###[Prerequisites](Prerequisites)
+### [Prerequisites](Prerequisites)
 
-###[Simple Example](Simple-Example)
+### [Simple Example](Simple-Example)
 1. [What does a Dempsy application look like](Simple-Example#wiki-wc)
 1. [The Message Processor Prototype](Simple-Example#wiki-themessageprocessorprototypew)
 1. [Message Processor Addressing](Simple-Example#wiki-messageprocessoraddressing)
