@@ -23,6 +23,6 @@ Dempsy recognizes three types of developers and the api documentation is organiz
 </tr>
 </table>
 
-This Api documentation is currently for the 0.6 revision.
+This Api documentation is currently for the 0.9 revision.
 
 
