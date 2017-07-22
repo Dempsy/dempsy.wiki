@@ -19,7 +19,7 @@ Dempsy recognizes three types of developers and the api documentation is organiz
 <td>Framework Developer</td><td>Dempsy is built on a set of abstractions that allow it to be extended with new transports, routing strategies, monitoring techniques, as well as others. Developers interested in adding new implementations or techniques fall into this category. This Api extends the Applicaiton Developer Api above.</td><td><a href="http://dempsy.github.io/dempsy/0.9/dempsy-framework.core/apidocs/index.html">Framework Developer Api Documentation</a></td>
 </tr>
 <tr>
-<td>Dempsy Contributors</td><td>Any developer changing the existing framework or any of the default implementations of the core abstractions will need the complete Api documentation for the entire codebase.</td><td><a href="http://dempsy.net/all-apidocs/">The Complete Api Documentation</a></td>
+<td>Dempsy Contributors</td><td>Any developer changing the existing framework or any of the default implementations of the core abstractions will need the complete Api documentation for the entire codebase.</td><td><a href="http://dempsy.github.io/dempsy/0.9/dempsy-framework.impl/apidocs/index.html">The Complete Api Documentation</a></td>
 </tr>
 </table>
 
