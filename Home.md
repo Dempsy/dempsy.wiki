@@ -13,7 +13,7 @@ Dempsy recognizes three types of developers and the api documentation is organiz
 <th> Developer </th><th> Description </th><th>Api Documentation</th>
 </tr>
 <tr>
-<td>Application Developer</td><td>Developers that are going to build real-time stream based analytics fall into this category.</td><td><a href="http://dempsy.net/appdev-apidocs/">Application Developer Api Documentation</a></td>
+<td>Application Developer</td><td>Developers that are going to build real-time stream based analytics fall into this category.</td><td><a href="http://dempsy.github.io/dempsy/0.9/dempsy-framework.api/apidocs/index.html">Application Developer Api Documentation</a></td>
 </tr>
 <tr>
 <td>Framework Developer</td><td>Dempsy is built on a set of abstractions that allow it to be extended with new transports, routing strategies, monitoring techniques, as well as others. Developers interested in adding new implementations or techniques fall into this category. This Api extends the Applicaiton Developer Api above.</td><td><a href="http://dempsy.net/core-apidocs/">Framework Developer Api Documentation</a></td>
