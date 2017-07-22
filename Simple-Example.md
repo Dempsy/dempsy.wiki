@@ -96,11 +96,11 @@ The framework now has enough information that it can understand:
 1. That instances of `WordCount` handle messages of type `Word` using the `WordCount.countWord()` method.
 1. That the key for a given `Word` message, which represents the "address" of a unique `WordCount` instance to which the `Word` message should be routed, is provided by a call on the _message_ instance, `Word.getWordText()`.
 
-<table>
-    <tr>
-        <td>Note: Currently the default implementation for the Serializer is <a href="http://code.google.com/p/kryo/">Kryo</a>. This at least requires messages to have a default constructor defined (though Kryo supports private default construtor invocations under the right circumstances. See the Kryo documentation for more information). Also, Dempsy can be configured with the standard Java Serializer (though I'm not sure why anyone would ever want to do this).</td>
-    </tr>
-</table>
+>Note: Currently the default implementation for the Serializer is <a href="http://code.google.com/p/kryo/">Kryo</a>.
+>This at least requires messages to have a default constructor defined (though Kryo supports private default
+>construtor invocations under the right circumstances. See the Kryo documentation for more information). 
+>Also, Dempsy can be configured with the standard Java Serializer (though I'm not sure why anyone would ever
+> want to do this).
 
 #### **a word about the message key**
 
