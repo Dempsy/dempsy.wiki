@@ -4,18 +4,17 @@
 
 If you're already familiar with real-time stream based BigData engines, the following list of features will distinguish Dempsy from the others:
 
-* _Fine grained "actor model":_ Dempsy provides for the fine grained distribution and lifecycle management of (potentially) millions of "actors" (message processors in Dempsy parlance) across a large cluster of machines allowing developers to write code that concentrates on handling individual data points in a stream without any concern for concurrency.
+* _Fine grained "actor model":_ Dempsy provides for the fine grained distribution and lifecycle management of (potentially) millions of "actors" ("message processors" in Dempsy parlance) across a large cluster of machines allowing developers to write code that concentrates on handling individual data points in a stream without any concern for concurrency.
 * _Inversion of control programming paradigm:_ Dempsy allows developers to construct these large-scale processing applications decoupled from all infrastructure concerns providing a means for simple and testable POJO implementations.
-* _Dynamic Topology Autoconfiguration:_ Dempsy doesn't require the prior definition of a topology for the stream processing. Not only does it dynamically discover the topology, but an application's topology can morph at runtime. Therefore, there's no complicated topology defining DSL or configuration necessary.
+* _Dynamic Topology Autoconfiguration:_ Dempsy doesn't require the prior definition of a topology for the stream processing. Not only does it dynamically discover the topology, but an application's topology can morph at runtime. Therefore, there's no topology defining DSL or configuration necessary.
 * _Integrates with available IAAS and PAAS tools:_ Dempsy doesn't pretend to be an application server or a batch processing system and therefore the provisioning, deployment and management of nodes in an application are provided by cloud management tools already part of your DevOps infrastructure. It fully integrates with various monitoring solutions including: JMX, Graphite, and Ganglia.
 * _Fully elastic:_ Expanding Dempsy's cooperation with existing IAAS/PAAS tools, elasticity allows for the dynamic provisioning and deprovisioning of nodes of the application at runtime. This allows for optimizing the use of computational resources over time (Currently available in the trunk revision).
-* _Reliable/guaranteed message delivery:_ Dempsy provides for a simple means of handling reliable message processing providing _at-least once_ message handling (coming in April, 2013).
 
 ## <a name="whatisdempsy"></a> What is Dempsy?
 
 In a nutshell, Dempsy is a framework that provides for the easy implementation Stream-based, Real-time, BigData applications.
 
-Dempsy is the Nokia's "Distributed Elastic Message Processing System."
+Dempsy was originally developed at Nokia for processing streaming GPS data from vehicles in its vehicle traffic products for its "HERE" division. It stands for "Distributed Elastic Message Processing System."
 
 * Dempsy is _Distributed_. That is to say a dempsy application can run on multiple JVMs on multiple physical machines.
 * Dempsy is _Elastic_. That is, it is relatively simple to scale an application to more (or fewer) nodes. This does not require code or configuration changes but allows the dynamic insertion and removal of processing nodes.
@@ -34,10 +33,6 @@ Dempsy can be used to solve the problem of processing large amounts of "near rea
 * Processing complete rich streams of social networking data
 * Real time analytics on log information generated from widely distributed systems
 * Statistical analytics on real-time vehicle traffic information on a global basis
-
-### Deterministic Analytics (<em>Coming in April 2013</em>)
-
-In the case where guaranteed delivery is more important than lag reduction, Dempsy provides for the ability to run analytics where stream messages are processed with _at-least-once_ semantics.
 
 It is meant to provide developers with a tool that allows them to solve these problems in a simple straightforward manner by allowing them to concentrate on the analytics themselves rather than the infrastructure. Dempsy heavily emphasizes "separation of concerns" through "dependency injection" and out of the box supports both Spring and Guice. It does all of this by supporting what can be (almost) described as a "distributed actor model."
 
@@ -58,7 +53,7 @@ Dempsy is intentionally not an “Application Server” and runs in a completely
 
 ### <a name="whatisadistributedactorsframework"></a> What is a Distributed Actor Framework?
 
-Dempsy has been described as a distributed actor framework. While not strictly speaking an [actor](http://en.wikipedia.org/wiki/Actor_model) framework in the sense of [Erlang](http://www.erlang.org) or [Akka](http://akka.io) actors, in that actors typically direct messages directly to other actors, the Message Processors in Dempsy are "actor like POJOs" similar to Processor Elements in [S4](http://s4.io) and less so like Bolts in [Storm](https://github.com/nathanmarz/storm). Message processors are similar to actors in that Message processors act on a single message at a time, and need not deal with concurrency directly. Unlike actors, Message Processors also are relieved of the the need to know the destination(s) for their output messages, as this is handled inside Dempsy itself.
+Dempsy has been described as a distributed actor framework. While not strictly speaking an [actor](http://en.wikipedia.org/wiki/Actor_model) framework in the sense of [Erlang](http://www.erlang.org) or [Akka](http://akka.io) actors, in that actors typically direct messages directly to other actors, the Message Processors in Dempsy are "actor like POJOs" similar to "Processor Elements" in [S4](http://s4.io) and less so like Bolts in [Storm](https://github.com/nathanmarz/storm). Message processors are similar to actors in that Message processors act on a single message at a time, and need not deal with concurrency directly. Unlike actors, Message Processors also are relieved of the the need to know the destination(s) for their output messages, as this is handled inside Dempsy itself.
 
 The Actor model is an approach to concurrent programming that has the following features:
 
