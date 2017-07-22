@@ -10,15 +10,13 @@ In order to understand how to use Dempsy you need to understand how a Dempsy app
 
 What would the Dempsy application that accomplishes the above described feat look like? Imagine that each word from this hypothetical live stream of text is broken into its own message. Each of these messages is routed to an instance of a class (let's call that instance a _message processor_) that has the responsibility to keep track of the count for a single word. That is, there is an instance of Word Counting _message processor,_ per distinct word. For example, every time the word "Google" flows through the stream it's routed to the same _message processor_ (the one dedicated to the word "Google"). Every time the word "is" is encountered, it's routed to another _message processor_ instance. And likewise with the word "Skynet."
 
-How easy would it be to write the code for that _message processor_ class? This way of looking at the problem, that is in a _functional programming_ manner, makes the code fairly simple. It could be as simple as this:
+How easy would it be to write the code for that _message processor_ class? This way of looking at the problem makes the code fairly simple. It could be as simple as this:
 
 ```java
-class WordCount
-{
+class WordCount {
   private long count = 0;
 
-  public void countWord(String word)
-  {
+  public void countWord(String word) {
      count++;
   }
 }
@@ -26,75 +24,73 @@ class WordCount
 
 Notice, we write the _message processor_ in such a way that we assume each instance is responsible for a single word and that in the larger application there will be a many instances, each operating on their piece of the stream. These instances can be (usually are) spread out over a large number of machines.
 
-Of course, what's missing? How does each `word` get to its respective _message processor_? How are the `WordCount` instances instantiated, deleted, provided their `word` message? Where are they instantiated? What about synchronization? What about sending out messages? All of these are the primary responsibility of Dempsy, as will be explained.
+Of course, what's missing? How does each `word` get to its respective _message processor_? How are the `WordCount` instances instantiated, deleted, provided their `word` message? Where are they instantiated? What about synchronization? What about sending out messages? All of these are the primary responsibility of Dempsy.
 
 ### <a name="messageprocessoraddressing"></a> _Message Processor Addressing_
 
 At this point we have a nice little piece of POJO functionality completely unmoored from infrastructural concerns. Let's look at how Dempsy handles some of these concerns. As mentioned, one of Dempsy's primary responsibilities is, given a message, find the _message processor_ responsible for handling that message. Now that we have a POJO that accomplishes some business functionality we need to tell Dempsy how they are to be _addressed_, that is, how Dempsy is to find which _message processor_ is responsible for which _messages_.
 
-The way Dempsy does this is through the use of a _message key_. Each message that flows through Dempsy needs to have a _message key_. Dempsy is annotation driven, so classes that represent _messages_ need to identify a means of obtaining the _message's_ _MessageKey_ through the use of an annotation. An important concept to grasp here is that **a `MessageKey` is essentially the address of a `MessageProcessor` instance**.
+The way Dempsy does this is through the use of a _message key_. Each message that flows through Dempsy needs to have a _message key_. Dempsy is (optionally) annotation driven, so classes that represent _messages_ need to identify a means of obtaining the _message's_ _MessageKey_ through the use of an annotation. An important concept to grasp here is that **a `MessageKey` is essentially the address of an individual _message processor_ instance**.
 
 In our example, each _word_ is a message.
 
 ```java
-import com.nokia.dempsy.annotations.MessageKey;
+import net.dempsy.lifecycle.annotation.MessageKey;
 
-public class Word
-{
-   private String wordText;
+@MessageType
+public class Word implements Serializable {
+    private final String wordText;
 
-   public Word() {} // see Note on serialization below.
+    public Word(final String data) {
+        this.wordText = data;
+    }
 
-   public Word(String wordText)
-   {
-      this.wordText = wordText;
-   }
-
-   @MessageKey
-   public String getWordText()
-   {
-      return wordText;
-   }
+    @MessageKey
+    public String getWordText() {
+        return this.wordText;
+    }
 }
 ```
 
-So when Dempsy receives a message of type `Word`, it retrieves the _key_ using the annotated method `getWordText()`. That _key_ will become the address of a _Message Processor_ somewhere on the system. Dempsy will find the _Message Processor_ instance (in this case an instance of the class `WordCount`) within a _cluster_ of _nodes_ responsible for running the `WordCount` message processing. In the case that the instance doesn't already exist, Dempsy will `clone()` a `WordCount` instance prototype.
+So when Dempsy receives a message of type `Word`, it retrieves the _key_ using the annotated method `getWordText()`. That _key_ will become the address of a _message processor_ somewhere on the system. Dempsy will find the _message processor_ instance (in this case an instance of the class `WordCount`) within a _cluster_ of _nodes_ responsible for running the `WordCount` message processing. In the case that the instance doesn't already exist, Dempsy will `clone()` a `WordCount` instance prototype.
+
+> Note: the annotation @MessageType is used to tell Dempsy that the class name is meant to be used 
+> as a "message type" in the system. Please see the user guide for a more detailed description.
 
 If you're paying attention you might notice there's two gaps that need to be filled in the `WordCount` implementation. First, how is it that Dempsy understands that the `WordCount` handles the `Word` message, and second, how is a `WordCount` prototype cloned (notice the existing `WordCount` class cannot (yet) simply be `cloned()`).
 
 This requires us to revisit the `WordCount` implementation. We need to do several things to satisfy Dempsy:
 
-1. We need to identify the `WordCount` class as a _MessageProcessor_ which is done with a class annotation
-1. We need to identify the `WordCount.countWord()` call as the point where the _MessageProcessor_ handles the message.
-1. `WordCount.countWord()` needs to be annotated with the `@MessageHandler` annotation.
-1. `WordCount.countWord()` needs to take the actual message type. In this case, `Word`
+1. We need to identify the `WordCount` class as an _Mp_ which is done with a class annotation
+1. We need to identify the `WordCount.countWord()` call as the point where the _Mp_ handles the message by annotating it with the `@MessageHandler` annotation.
 1. We need to make sure `WordCount` is _Cloneable_.
 
 This would be accomplished by the following:
 
 ```java
-import com.nokia.dempsy.annotations.MessageHandler;
-import com.nokia.dempsy.annotations.MessageProcessor;
+import net.dempsy.lifecycle.annotation.Activation;
+import net.dempsy.lifecycle.annotation.MessageHandler;
+import net.dempsy.lifecycle.annotation.Mp;
+import net.dempsy.lifecycle.annotation.Output;
 
-@MessageProcessor
-class WordCount implements Cloneable
-{
-  private long count = 0;
+@Mp
+public class WordCount implements Cloneable {
+    private long count = 0;
 
-  @MessageHandler
-  public void countWord(Word word)
-  {
-     count++;
-  }
+    @MessageHandler
+    public void countWord(final Word word) {
+        count++;
+    }
 
-  public Object clone() throws CloneNotSupportedException
-  {
-     return (WordCount)super.clone();
-  }
+    @Override
+    public Object clone() throws CloneNotSupportedException {
+        return super.clone();
+    }
 }
+
 ```
 
-The Dempsy framework now has enough information that it can understand:
+The framework now has enough information that it can understand:
 
 1. How to create instances of the `WordCount` _message processor_ given an already existing instance it will use as a _prototype_.
 1. That instances of `WordCount` handle messages of type `Word` using the `WordCount.countWord()` method.
