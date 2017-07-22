@@ -176,24 +176,52 @@ Dempsy will invoke the `stop()` method to shut down the Adaptor when the node sh
 
 ### <a name="applicationdefinition"></a> _Application Definition_
 
-Dempsy uses, and heavily emphasizes, a [Dependency Injection](http://en.wikipedia.org/wiki/Dependency_injection) based approach to application development. The configuration of an application can use any DI container the user wants to use. Out of the box Dempsy operates with [Spring](http://www.springsource.com/) and [Guice](http://code.google.com/p/google-guice/). The examples that follow will show how to do the configuration by hand which means the translation to any DI container should be obvious to the users of those containers. We will also include Spring examples.
+The examples that follow will show how to do the configuration by hand which means the translation to any DI container should be obvious to the users of those containers. We will also include Spring examples.
 
-At this point we should begin to have an understanding of what a Dempsy application is. It's a series of instances of _message processors_ across a number of compute nodes, being routed _messages_ based on their keys, and being supplied _message_ data by `Adaptors`. The configuration of an application is simply a formalization of these specifics. To define (configure) the Word Count application we've been walking through, we need to simply lay out the specifics. Doing this programatically we would have:
+At this point we should begin to have an understanding of what a Dempsy application is. It's a series of instances of _message processors_ across a number of compute nodes, being routed _messages_ based on their _keys_, and being supplied _message_ data by `Adaptors`. The configuration of an application is simply a formalization of these specifics with specific infrastructure selections. To define (configure) the Word Count application we've been walking through, we need to simply lay out the specifics. Doing this programatically we would have:
 
 ```java
-import com.nokia.dempsy.DempsyException;
-import com.nokia.dempsy.config.ApplicationDefinition;
-import com.nokia.dempsy.config.ClusterDefinition;
+import java.util.concurrent.ArrayBlockingQueue;
 
- ...
-      ApplicationDefinition myWordCountApplication =
-        new ApplicationDefinition("word-count").add(
-            new ClusterDefinition("adaptor", new WordAdaptor()),
-            new ClusterDefinition("mp", new WordCount()));
- ...
+import net.dempsy.NodeManager;
+import net.dempsy.cluster.ClusterInfoException;
+import net.dempsy.cluster.local.LocalClusterSessionFactory;
+import net.dempsy.config.Cluster;
+import net.dempsy.config.Node;
+import net.dempsy.lifecycle.annotation.MessageProcessor;
+import net.dempsy.monitoring.dummy.DummyNodeStatsCollector;
+import net.dempsy.transport.blockingqueue.BlockingQueueReceiver;
+
+public class Main {
+
+    public static void main(final String[] args) throws ClusterInfoException {
+
+        @SuppressWarnings("resource")
+        final NodeManager nodeManager = new NodeManager()          // 1
+                .node(new Node("word-count").setClusters(
+                        new Cluster("adaptor")
+                                .adaptor(new WordAdaptor()),
+                        new Cluster("counter")
+                                .mp(new MessageProcessor<WordCount>(new WordCount()))
+                                .routing("net.dempsy.router.managed"))
+                        .receiver(new BlockingQueueReceiver(new ArrayBlockingQueue<>(100000)))
+                        .nodeStatsCollector(new DummyNodeStatsCollector()))      // this will be defaulted in 0.9.1
+                .collaborator(new LocalClusterSessionFactory().createSession());
+
+        nodeManager.start();
+
+        System.out.println("Exiting Main");
+    }
+}
 ```
 
-Notice what we are doing here. We are defining the topology of a Dempsy application (and accepting all of the defaults). The application, called "word-count," consists of two clusters, "adaptor" and "mp," the first of which contains our Adaptor which, as we have seen, sources `Word` messages. This is followed by a _message processor_ whose prototype is an instance of `WordCount`.
+Notice what we are NOT doing here. We are NOT defining the topology of the Dempsy application. The order the Nodes are listed in makes no difference. In this above case we've decided to run both our `Adaptor` and our _message processor_ on the `Node`. 
+
+The above example has all "in process" infrastructure chosen. The `LocalClusterSessionFactory` and the `BlockingQueueReceiver` will not span processes. This can be remedied by selecting the `ZookeeperSessionFactory` and the `NioReceiver` instead. 
+
+Note also, once the distributed infrastructure is chosen (`ZookeeperSessionFactory`, `NioReceiver`) we can run the `Adaptor` on one set of nodes and the Word Processor on another. In that case you'd have 2 different Main classes (or if you're configuring with Spring, two different Spring contexts). One that starts the `Node` with just the `Adaptor` and one that started it with just the `WordCount` message processor. The topology is implicit in the business class definitions (`Word`, `WordCount`). 
+
+The application, called "word-count," consists of two clusters, "adaptor" and "mp," the first of which contains our Adaptor which, as we have seen, sources `Word` messages. This is followed by a _message processor_ whose prototype is an instance of `WordCount`.
 
 <div align="center">
 <table align="center" width="70%" border="1" >
