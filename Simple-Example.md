@@ -120,38 +120,51 @@ So where do `Word` messages come from and how do they get to Dempsy in order to 
 The API for an `Adaptor` is very simple so we will extend the Word Count example with the following class:
 
 ```java
-import com.nokia.dempsy.Adaptor;
-import com.nokia.dempsy.Dispatcher;
+...
+import net.dempsy.messages.Adaptor;
+import net.dempsy.messages.Dispatcher;
 
-public class WordAdaptor implements Adaptor
-{
-   private Dispatcher dempsy;
-   ...
+public class WordAdaptor implements Adaptor {
+    private Dispatcher dempsy;
+    private AtomicBoolean running = new AtomicBoolean(false);
 
-   @Override
-   public void setDispatcher(Dispatcher dispatcher)
-   {
-      this.dempsy = dispatcher;
-   }
+    /**
+     * This method is called by the framework to provide a handle to the
+     * Dempsy message bus. It's called prior to start()
+     */
+    @Override
+    public void setDispatcher(final Dispatcher dispatcher) {
+        this.dempsy = dispatcher;
+    }
 
-   @Override
-   public void start()
-   {
-      running = true;
-      while (running)
-      {
-         // obtain data from an external source
-         String wordString = ... set this from an external source ...
+    @Override
+    public void start() {
+        // ... set up the source for the words.
+        running.set(true);
+        while (running.get()) {
+            // obtain data from an external source
+            final String wordString = getNextWordFromSoucre();
+            if (wordString == null)
+                running.set(false);
+            else {
+                try {
+                    dempsy.dispatchAnnotated(new Word(wordString));
+                } catch (IllegalAccessException | InvocationTargetException e) {
+                    throw new RuntimeException(e); // This will stop the flow of Words from this adaptor.
+                                                   //  Optimally you'd like to recover and keep going.
+                }
+            }
+        }
+    }
 
-         dempsy.dispatch(new Word(wordString));
-      }
-   }
+    @Override
+    public void stop() {
+        running.set(false);
+    }
 
-   @Override
-   public void stop()
-   {
-      running = false;
-   }
+    private String getNextWordFromSoucre() {
+        ... // get the next word to put on the processing stream
+    }
 }
 ```
 
