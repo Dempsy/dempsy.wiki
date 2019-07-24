@@ -168,7 +168,7 @@ public class WordAdaptor implements Adaptor {
 }
 ```
 
-The `WordAdaptor` will be instantiated by Dempsy. It will be provided a handle to a `Dispatcher`. Then `Adaptor.start()` will be called. The application developer is responsible for creating Dempsy compliant messages (as described above, a message should be `Serializable` (at least for now), and have a means of obtaining a `MessageKey` identified) using data from an external source.
+When the `WordAdaptor` is registered with Dempsy, it will be provided a handle to a `Dispatcher`. Then `Adaptor.start()` will be called. The application developer is responsible for creating Dempsy compliant messages (as described above, a message should be `Serializable`  by whatever serialization technique is chosen (Kryo by default), and have a means of obtaining a `MessageKey` identified) using data from an external source.
 
 Notice the lifecycle. The `start()` is called from the framework but it never exits. If it ever does exit, it will not be called again without restarting the node that the `Adaptor` was instantiated in. **Note: It's very important that you manage this.** You are allowed to exit the `start()` method whenever you want, either because the `Adaptor` is finished (if such a case exists) or because you decided to do the work in another thread (or many other threads) but Dempsy will **not** re-invoke the `start()` method.
 
@@ -215,7 +215,8 @@ public class Main {
 }
 ```
 
-Notice what we are NOT doing here. We are NOT defining the topology of the Dempsy application. The order the Nodes are listed in makes no difference. In this above case we've decided to run both our `Adaptor` and our _message processor_ on the `Node`. 
+Notice what we are NOT doing here. We are NOT defining the topology of the Dempsy application. The order the C
+lusters are listed in makes no difference. In this above case we've decided to run both our `Adaptor` and our _message processor_ on the `Node`. 
 
 The above example has all "in process" infrastructure chosen. The `LocalClusterSessionFactory` and the `BlockingQueueReceiver` will not span processes. This can be remedied by selecting the `ZookeeperSessionFactory` and the `NioReceiver` instead. 
 
@@ -235,7 +236,7 @@ The application, called "word-count," consists of two clusters, "adaptor" and "m
 
 Although messages coming from the `WordAdaptor` flow to the `WordCount` _message processor_, the order in the definition doesn't actually matter. Dempsy determines where _messages_ are sent based on the type of the _message_ and the type of object that the `MessageHandler` on the `MessageProcessor` takes. In the case of our example, when the `WordAdaptor` _adaptor_ produces a message of type `Word`, Dempsy knows that message can be handled by the `WordCount` _message processor_ because the method `WordCount.countWord()` (which is annotated with the `@MessageHandler` annotation) takes the type `Word`. If there are other _message processors_ that also have handlers that take a `Word` the messages will be routed to the appropriate _message processor_ within those _clusters_ also.
 
-What do we do with the `ApplicationDefinition`. That depends on the Dependency Injection framework you're using. If using either Spring or Guice you don't need to do much else to run your application. If you're using a different dependency injection container then you'll need to obtain a reference to the `Dempsy` object and give it the `ApplicationDefinition`, but this is a more advanced topic for a later section. Moving forward we will show you how the Spring implementation works.
+What do we do with the `ApplicationDefinition`? That depends on the Dependency Injection framework you're using. If using either Spring or Guice you don't need to do much else to run your application. If you're using a different dependency injection container then you'll need to obtain a reference to the `Dempsy` object and give it the `ApplicationDefinition`, but this is a more advanced topic for a later section. Moving forward we will show you how the Spring implementation works.
 
 The above application definition could be defined using Spring as follows:
 
