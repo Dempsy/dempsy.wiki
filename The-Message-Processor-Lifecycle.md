@@ -1,4 +1,4 @@
-#The _Message Processor_ Lifecycle
+# The _Message Processor_ Lifecycle
 
 The core of a Dempsy application is the Message Processor. All of the features of Dempsy can be understood by walking through the lifecycle of a message processor. The following diagram is the reference for the rest of the section which will walk through each phase and transition.
 
