@@ -24,7 +24,7 @@ Having gone through the [example](Simple-Example) we should codify some of the t
 <td> node </td><td> a <em>node</em> is a subset of a set of <em>cluster</em>s containing a portion of the each <em>cluster's message processors</em>. <em>nodes</em> are almost always (except in some possible test situations) the intersection of a <em>cluster</em> and a Java process. That is, the portion of a <em>cluster</em> that's running in a particular process is the <em>cluster's node</em> </td>
 </tr>
 <tr>
-<td> container </td><td> Sometimes also referred to as a <em>message processor container</em>, it is the part of the Dempsy infrastructure that manages the lifecycle of <em>message processors</em> within an individual <em>node</em>. That is, there is a one-to-one between a <em>node</em> and a <em>container</em> when limiting the view to a <em>cluster</em>. In single VM mode there is more than one <em>cluster</em> per VM but still one <em>container</em> per <em>cluster</em>. </td>
+<td> container </td><td> Sometimes also referred to as a <em>message processor container</em>, it is the part of the Dempsy infrastructure that manages the lifecycle of <em>message processors</em> within an individual <em>node</em>. That is, there is a one-to-one between the portion of a cluster running in a particular <em>node</em>, and a <em>container</em>. </td>
 </tr>
 </table>
 
